@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123c35">
+  <title>الإدارة الصحية | الجامعة التقنية الجنوبية</title>
+  <meta name="description" content="مساحة دراسية لتنظيم جدول ومحاضرات قسم الإدارة الصحية في الجامعة التقنية الجنوبية.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="الصفحة الرئيسية">
+      <span class="brand-mark" aria-hidden="true">ص</span>
+      <span><strong>مساحتي الجامعية</strong><small>تنظيم يومك الدراسي</small></span>
+    </a>
+    <nav aria-label="التنقل الرئيسي">
+      <a href="#schedule">الجدول</a>
+      <a href="#lectures">المحاضرات</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot"></span> مساحتك الدراسية</p>
+        <h1>أهلًا بك في<br><span>مساحتك الجامعية</span></h1>
+        <p class="hero-text">كل ما تحتاجه ليومك الدراسي في مكان واحد. رتّب جدولك، أضف محاضراتك، واحتفظ بملاحظاتك وملفاتك.</p>
+        <a class="button button-light" href="#schedule">ابدأ بتنظيم جدولك <span aria-hidden="true">←</span></a>
+      </div>
+      <div class="hero-card" aria-label="اسم الجامعة والقسم">
+        <div class="university-icon" aria-hidden="true">✦</div>
+        <p>الجامعة</p>
+        <h2>الجامعة التقنية الجنوبية</h2>
+        <div class="hero-divider"></div>
+        <p>القسم</p>
+        <h2>قسم الإدارة الصحية</h2>
+        <span class="hero-decoration" aria-hidden="true">✳</span>
+      </div>
+      <span class="hero-orb orb-one" aria-hidden="true"></span>
+      <span class="hero-orb orb-two" aria-hidden="true"></span>
+    </section>
+
+    <section class="welcome-strip" aria-label="تنبيه">
+      <span class="strip-icon" aria-hidden="true">✎</span>
+      <p><strong>خطوة صغيرة كل يوم تصنع فرقًا.</strong> أضف محاضراتك وملاحظاتك لتبقى أمورك مرتبة.</p>
+    </section>
+
+    <section class="content-section" id="schedule">
+      <div class="section-heading">
+        <div><p class="eyebrow">خطّط لأسبوعك</p><h2>الجدول الدراسي</h2></div>
+        <span class="section-number">01</span>
+      </div>
+      <div class="panel">
+        <form id="schedule-form" class="form-grid" autocomplete="off">
+          <label>اسم المادة<input name="subject" required maxlength="80" placeholder="مثال: مبادئ الإدارة الصحية"></label>
+          <label>اليوم<select name="day" required><option value="">اختر اليوم</option><option>الأحد</option><option>الاثنين</option><option>الثلاثاء</option><option>الأربعاء</option><option>الخميس</option><option>الجمعة</option><option>السبت</option></select></label>
+          <label>وقت المحاضرة<input name="time" type="time" required></label>
+          <label>القاعة<input name="room" maxlength="40" placeholder="مثال: قاعة 3"></label>
+          <button class="button button-primary form-submit" type="submit">+ أضف إلى الجدول</button>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>اليوم</th><th>الوقت</th><th>المادة</th><th>القاعة</th><th><span class="sr-only">إجراء</span></th></tr></thead>
+            <tbody id="schedule-list"></tbody>
+          </table>
+          <p class="empty-state" id="schedule-empty">لم تضف موادًا إلى جدولك بعد. ابدأ بإضافة أول مادة.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section lectures-section" id="lectures">
+      <div class="section-heading">
+        <div><p class="eyebrow">تابع دروسك وملفاتك</p><h2>المحاضرات والملاحظات</h2></div>
+        <span class="section-number">02</span>
+      </div>
+      <div class="lecture-layout">
+        <div class="panel lecture-form-panel">
+          <h3>إضافة محاضرة</h3>
+          <p class="panel-hint">سجّل تفاصيل محاضرتك وأرفق ملف PDF إن وجد.</p>
+          <form id="lecture-form" class="stack-form" autocomplete="off">
+            <label>عنوان المحاضرة<input name="title" required maxlength="100" placeholder="مثال: مقدمة في الإدارة الصحية"></label>
+            <label>اسم المادة<input name="course" required maxlength="80" placeholder="اسم المادة الدراسية"></label>
+            <label>تاريخ المحاضرة<input name="date" type="date" required></label>
+            <label>ملاحظات<textarea name="notes" rows="4" maxlength="1500" placeholder="اكتب أهم النقاط هنا..."></textarea></label>
+            <label class="file-label">ملف المحاضرة (PDF)<input name="pdf" type="file" accept="application/pdf,.pdf"><span class="file-help">اختياري — اختر ملف PDF من جهازك</span></label>
+            <button class="button button-primary" type="submit">+ احفظ المحاضرة</button>
+          </form>
+        </div>
+        <div class="lecture-list-wrap">
+          <div class="list-heading"><h3>محاضراتي</h3><span id="lecture-count" class="count-badge">0</span></div>
+          <div id="lecture-list" class="lecture-list"></div>
+          <p class="empty-state empty-lectures" id="lecture-empty">لا توجد محاضرات بعد. أضف محاضرتك الأولى من النموذج.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><span class="footer-mark">ص</span><p>مساحتك الجامعية <span>·</span> قسم الإدارة الصحية</p><a href="#home">العودة للأعلى ↑</a></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
